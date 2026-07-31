@@ -1,0 +1,209 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+
+<body>
+
+
+<!-- القائمة -->
+
+<nav>
+
+    <h2>🏍 عالم الدراجات النارية</h2>
+
+
+    <ul>
+
+        <li><a href="/">الرئيسية</a></li>
+
+        <li><a href="/bikes/">الدراجات</a></li>
+
+        <li><a href="/offers/">العروض</a></li>
+
+        <li><a href="/contact/">تواصل معنا</a></li>
+
+    </ul>
+
+
+</nav>
+
+
+
+
+<!-- الواجهة الرئيسية -->
+
+
+<section class="hero">
+
+
+    <img src="{% static 'images/hero.jpg' %}"
+    alt="دراجة نارية">
+
+
+    <h1>
+        {{ title }}
+    </h1>
+
+
+    <p>
+
+        اكتشف أحدث الدراجات النارية
+        من أشهر الشركات العالمية.
+        اختر دراجتك المفضلة الآن.
+
+    </p>
+
+
+
+    <a href="/bikes/" class="btn">
+
+        تصفح الدراجات
+
+    </a>
+
+
+
+</section>
+
+
+
+
+
+<!-- معلومات المعرض -->
+
+
+<section class="info">
+
+
+    <h2>
+        من نحن
+    </h2>
+
+
+
+    <p>
+        اسم المعرض : {{ title }}
+    </p>
+
+
+
+    <p>
+        المالك : {{ owner }}
+    </p>
+
+
+
+    <p>
+        الموقع : {{ city }}
+    </p>
+
+
+
+    <p>
+        التاريخ : {{ today }}
+    </p>
+
+
+
+</section>
+
+
+
+
+
+<!-- أشهر الدراجات -->
+
+
+<h1>
+     أشهر الدراجات
+</h1>
+
+
+
+<div class="container">
+
+
+
+{% for bike in bikes %}
+
+
+
+<div class="card">
+
+
+
+<img src="{% static 'images/' %}{{ bike.colors.0.image }}">
+
+
+
+<h2>
+{{ bike.name }}
+</h2>
+
+
+
+<p>
+{{ bike.company }}
+</p>
+
+
+
+<p>
+السعر:
+{{ bike.price }} $
+</p>
+
+
+
+{% if bike.available %}
+
+<p style="color:rgb(3, 67, 3);">
+متوفرة ✅
+</p>
+
+
+{% else %}
+
+<p style="color:rgb(67, 3, 3);">
+غير متوفرة ❌
+</p>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+
+</body>
+
+
+</html>

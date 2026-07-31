@@ -1,0 +1,129 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+
+<!-- القائمة -->
+
+<nav>
+
+    <h2>🏍 عالم الدراجات النارية</h2>
+
+
+    <ul>
+
+        <li><a href="/">الرئيسية</a></li>
+
+        <li><a href="/bikes/">الدراجات</a></li>
+
+        <li><a href="/offers/">العروض</a></li>
+
+        <li><a href="/contact/">تواصل معنا</a></li>
+
+    </ul>
+
+</nav>
+
+
+
+
+<h1>
+📞 تواصل معنا
+</h1>
+
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+
+<h2>
+معلومات المعرض
+</h2>
+
+
+
+<p>
+🏍 اسم المعرض: {{ title }}
+</p>
+
+
+
+ المدينة: {{ city }}
+</p>
+
+
+
+<p>
+ التاريخ:  {{ today }}
+</p>
+
+
+
+<p>
+البريد: eslam390@gmale.com
+</p>
+
+
+
+<p>
+ الهاتف:778348969
+</p>
+
+
+
+
+{% if today %}
+
+
+<p style="color:rgb(2, 73, 2);">
+على مدالر 24 ساعه 
+</p>
+
+
+{% else %}
+
+
+<p style="color:rgb(69, 0, 0);">
+غير متاح حالياً ❌
+</p>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+</body>
+
+
+</html>

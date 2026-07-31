@@ -1,0 +1,252 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+
+<body>
+
+
+<!-- القائمة -->
+
+<nav>
+
+    <h2>🏍 عالم الدراجات النارية</h2>
+
+
+    <ul>
+
+        <li><a href="/">الرئيسية</a></li>
+
+        <li><a href="/bikes/">الدراجات</a></li>
+
+        <li><a href="/offers/">العروض</a></li>
+
+        <li><a href="/contact/">تواصل معنا</a></li>
+
+    </ul>
+
+
+</nav>
+
+
+
+<h1>🏍 جميع الدراجات النارية</h1>
+
+
+
+<div class="container">
+
+
+
+{% for bike in bikes %}
+
+
+
+<div class="card">
+
+
+
+<!-- صورة أول لون -->
+
+<img src="{% static 'images/' %}{{ bike.colors.0.image }}"
+width="250"
+height="180">
+
+
+
+<h2>
+{{ bike.name }}
+</h2>
+
+
+
+<p>
+الشركة : {{ bike.company }}
+</p>
+
+
+
+<p>
+السعر : {{ bike.price }} $
+</p>
+
+
+
+<p>
+السنة : {{ bike.year }}
+</p>
+
+
+
+<p>
+الوصف :
+{{ bike.description }}
+</p>
+
+
+
+<!-- شرط if else -->
+
+{% if bike.available %}
+
+
+<p style="color:rgb(1, 55, 1);">
+✅ متوفرة
+</p>
+
+
+{% else %}
+
+
+<p style="color:rgb(48, 1, 1);">
+❌ غير متوفرة
+</p>
+
+
+{% endif %}
+
+
+
+
+
+<!-- شرط if elif else -->
+
+{% if bike.price > 30000 %}
+
+
+<p>
+الفئة : فاخرة
+</p>
+
+
+{% elif bike.price > 10000 %}
+
+
+<p>
+الفئة : رياضية
+</p>
+
+
+{% else %}
+
+
+<p>
+الفئة : اقتصادية
+</p>
+
+
+{% endif %}
+
+<h3>
+الألوان المتوفرة:
+</h3>
+
+
+
+<!-- حلقة الألوان -->
+
+{% for color in bike.colors %}
+
+
+
+<div class="color-box">
+
+
+<img src="{% static 'images/' %}{{ color.image }}"
+width="80"
+height="60">
+
+
+
+<p>
+{{ color.name }}
+</p>
+
+
+</div>
+
+
+
+{% empty %}
+
+
+<p>
+لا توجد ألوان
+</p>
+
+
+{% endfor %}
+
+
+
+
+
+<br>
+
+
+<!-- Filters -->
+
+
+<p>
+اسم الدراجة:
+{{ bike.name|upper }}
+</p>
+
+
+
+<p>
+عدد حروف الاسم:
+{{ bike.name|length }}
+</p>
+
+
+
+<p>
+وصف مختصر:
+{{ bike.description|truncatechars:30 }}
+</p>
+
+
+
+</div>
+
+
+
+
+{% empty %}
+
+
+<h2>
+لا توجد دراجات حالياً
+</h2>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+</body>
+
+
+</html>

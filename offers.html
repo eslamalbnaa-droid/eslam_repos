@@ -1,0 +1,174 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+
+<body>
+
+
+<!-- القائمة -->
+
+<nav>
+
+    <h2>🏍 عالم الدراجات النارية</h2>
+
+
+    <ul>
+
+        <li><a href="/">الرئيسية</a></li>
+
+        <li><a href="/bikes/">الدراجات</a></li>
+
+        <li><a href="/offers/">العروض</a></li>
+
+        <li><a href="/contact/">تواصل معنا</a></li>
+
+    </ul>
+
+</nav>
+
+
+
+<h1>
+ العروض الخاصة
+</h1>
+
+
+
+<div class="container">
+
+
+
+{% for bike in bikes %}
+
+
+
+<div class="card">
+
+
+
+<img src="{% static 'images/' %}{{ bike.colors.0.image }}">
+
+
+
+<h2>
+{{ bike.name }}
+</h2>
+
+
+
+<p>
+الشركة:
+{{ bike.company }}
+</p>
+
+
+
+<p>
+السعر الأصلي:
+{{ bike.price }} $
+</p>
+
+
+
+
+{% if bike.available %}
+
+
+<p style="color:rgb(3, 94, 3);">
+متاحة الآن للشراء ✅
+</p>
+
+
+{% else %}
+
+
+<p style="color:rgb(129, 47, 47);">
+غير متوفرة حالياً ❌
+</p>
+
+
+{% endif %}
+
+
+
+
+<!-- تصنيف السعر -->
+
+{% if bike.price > 30000 %}
+
+
+<p>
+ عرض فاخر
+</p>
+
+
+{% elif bike.price > 15000 %}
+
+
+<p>
+ عرض مميز
+</p>
+
+
+{% else %}
+
+
+<p>
+ عرض اقتصادي
+</p>
+
+
+{% endif %}
+
+
+
+
+
+<p>
+خصم خاص:
+{{ discount }}%
+</p>
+
+
+
+</div>
+
+
+
+{% empty %}
+
+
+
+<h2>
+لا توجد عروض حالياً
+</h2>
+
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+
+</body>
+
+</html>
